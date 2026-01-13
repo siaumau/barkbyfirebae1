@@ -51,6 +51,7 @@ router.post("/", async (req, res) => {
         baseUrl: base_url || config.baseUrl,
       },
       error: "Database URL and Firebase service account JSON are required.",
+      success: null,
     });
   }
 
@@ -69,6 +70,7 @@ router.post("/", async (req, res) => {
         baseUrl: base_url || config.baseUrl,
       },
       error: "Invalid Firebase service account JSON.",
+      success: null,
     });
   }
 
@@ -96,6 +98,7 @@ router.post("/", async (req, res) => {
       defaultLanguage: default_language || "en",
       baseUrl: base_url || "",
     },
+    error: null,
     success: "Saved. Please restart the server to apply settings.",
   });
 });
@@ -107,7 +110,8 @@ router.post("/init-db", async (req, res) => {
   }
 
   const schemaPath = path.resolve("schema.sql");
-  const sql = fs.readFileSync(schemaPath, "utf8");
+  const raw = fs.readFileSync(schemaPath, "utf8");
+  const sql = raw.replace(/^\uFEFF/, "");
 
   const connection = await mysql.createConnection({
     uri: existing.databaseUrl,

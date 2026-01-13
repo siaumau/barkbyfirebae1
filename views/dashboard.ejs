@@ -42,6 +42,9 @@
 
       <section class="card">
         <h2><%= t("notifications") %></h2>
+        <% if (notice) { %>
+          <p class="notice error"><%= notice %></p>
+        <% } %>
         <table>
           <thead>
             <tr>

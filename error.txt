@@ -1,3 +1,63 @@
-(base) PS D:\sideproject\barkbyfirebae>   docker compose up --build    
-unable to get image 'mysql:8.4': error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/images/mysql:8.4/json": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
-(base) PS D:\sideproject\barkbyfirebae> 
+[+] Running 3/3
+ ✔ barkbyfirebae-app                Built                                                                                                                                                                                                                 0.0s 
+ ✔ Container barkbyfirebae-mysql-1  Running                                                                                                                                                                                                               0.0s 
+ ✔ Container barkbyfirebae-app-1    Recreated                                                                                                                                                                                                             1.0s 
+Attaching to app-1, mysql-1
+app-1  |
+app-1  | > barkbyfirebae-backend@0.1.0 dev
+app-1  | > node --watch src/index.js
+app-1  |
+app-1  |
+app-1  | > barkbyfirebae-backend@0.1.0 dev
+app-1  | > node --watch src/index.js                                                                                                                                                                                                                           
+app-1  |                                                                                                                                                                                                                                                       
+app-1  | server listening on 3000                                                                                                                                                                                                                              
+app-1  | server listening on 3000
+app-1  | /app/node_modules/mysql2/lib/promise/pool.js:36
+app-1  | /app/node_modules/mysql2/lib/promise/pool.js:36
+app-1  |     const localErr = new Error();
+app-1  |                      ^
+app-1  |
+app-1  | Error: Table 'barkbyfirebae.notifications' doesn't exist
+app-1  |     at PromisePool.query (/app/node_modules/mysql2/lib/promise/pool.js:36:22)
+app-1  |     at file:///app/src/routes/admin.js:8:29
+app-1  |     at Layer.handle [as handle_request] (/app/node_modules/express/lib/router/layer.js:95:5)
+app-1  |     at next (/app/node_modules/express/lib/router/route.js:149:13)
+app-1  |     at Route.dispatch (/app/node_modules/express/lib/router/route.js:119:3)
+app-1  |     at Layer.handle [as handle_request] (/app/node_modules/express/lib/router/layer.js:95:5)
+app-1  |     at /app/node_modules/express/lib/router/index.js:284:15
+app-1  |     at Function.process_params (/app/node_modules/express/lib/router/index.js:346:12)
+app-1  |     at next (/app/node_modules/express/lib/router/index.js:280:10)
+app-1  |     at Function.handle (/app/node_modules/express/lib/router/index.js:175:3) {
+app-1  |   code: 'ER_NO_SUCH_TABLE',
+app-1  |   errno: 1146,
+app-1  |   sql: "SELECT n.id, n.title, n.status, n.scheduled_at, n.created_at, n.sent_at, SUM(a.event = 'received') AS received_count, SUM(a.event = 'opened') AS opened_count FROM notifications n LEFT JOIN analytics a ON a.notification_id = n.id GROUP BY n.id ORDER BY n.id DESC",
+app-1  |   sqlState: '42S02',
+app-1  |   sqlMessage: "Table 'barkbyfirebae.notifications' doesn't exist"
+app-1  | }
+app-1  |
+app-1  | Node.js v20.19.6
+app-1  |     const localErr = new Error();
+app-1  | Failed running 'src/index.js'                                                                                                                                                                                                                         
+app-1  |                      ^
+app-1  |                                                                                                                                                                                                                                                       
+app-1  | Error: Table 'barkbyfirebae.notifications' doesn't exist
+app-1  |     at PromisePool.query (/app/node_modules/mysql2/lib/promise/pool.js:36:22)                                                                                                                                                                         
+app-1  |     at file:///app/src/routes/admin.js:8:29                                                                                                                                                                                                           
+app-1  |     at Layer.handle [as handle_request] (/app/node_modules/express/lib/router/layer.js:95:5)                                                                                                                                                          
+app-1  |     at next (/app/node_modules/express/lib/router/route.js:149:13)
+app-1  |     at Route.dispatch (/app/node_modules/express/lib/router/route.js:119:3)                                                                                                                                                                           
+app-1  |     at Layer.handle [as handle_request] (/app/node_modules/express/lib/router/layer.js:95:5)                                                                                                                                                          
+app-1  |     at /app/node_modules/express/lib/router/index.js:284:15
+app-1  |     at Function.process_params (/app/node_modules/express/lib/router/index.js:346:12)                                                                                                                                                                 
+app-1  |     at next (/app/node_modules/express/lib/router/index.js:280:10)                                                                                                                                                                                    
+app-1  |     at Function.handle (/app/node_modules/express/lib/router/index.js:175:3) {
+app-1  |   code: 'ER_NO_SUCH_TABLE',                                                                                                                                                                                                                           
+app-1  |   errno: 1146,                                                                                                                                                                                                                                        
+app-1  |   sql: "SELECT n.id, n.title, n.status, n.scheduled_at, n.created_at, n.sent_at, SUM(a.event = 'received') AS received_count, SUM(a.event = 'opened') AS opened_count FROM notifications n LEFT JOIN analytics a ON a.notification_id = n.id GROUP BY n.id ORDER BY n.id DESC",
+app-1  |   sqlState: '42S02',
+app-1  |   sqlMessage: "Table 'barkbyfirebae.notifications' doesn't exist"                                                                                                                                                                                     
+app-1  | }                                                                                                                                                                                                                                                     
+app-1  | 
+app-1  | Node.js v20.19.6                                                                                                                                                                                                                                      
+app-1  | Failed running 'src/index.js'                                                                                                                                                                                                                         

@@ -1,0 +1,8 @@
+{
+  "databaseUrl": "mysql://root:password@mysql:3306/barkbyfirebae",
+  "apiKey": "replace-me",
+  "allowedIps": "",
+  "defaultLanguage": "en",
+  "baseUrl": "http://localhost:3000",
+  "fcmServiceAccountPath": "/app/service-account.json"
+}
