@@ -1,0 +1,27 @@
+﻿services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: barkbyfirebae
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: mysql://root:password@mysql:3306/barkbyfirebae
+      API_KEY: replace-me
+      DEFAULT_LANGUAGE: en
+      BASE_URL: http://localhost:3000
+    volumes:
+      - .:/app
+    depends_on:
+      - mysql
+
+volumes:
+  mysql_data:

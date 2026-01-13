@@ -1,0 +1,112 @@
+﻿<!doctype html>
+<html lang="<%= locale %>">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= t("setup_title") %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><%= t("setup_title") %></div>
+      <div class="lang">
+        <span><%= t("language") %>:</span>
+        <a href="/setup?lang=en">EN</a>
+        <a href="/setup?lang=zh">中文</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2><%= t("setup_config") %></h2>
+        <% if (configured && !force) { %>
+          <p><%= t("setup_configured") %></p>
+          <a href="/setup?force=1"><%= t("setup_edit") %></a>
+        <% } else { %>
+          <% if (error) { %>
+            <p class="notice error"><%= error %></p>
+          <% } %>
+          <% if (success) { %>
+            <p class="notice success"><%= success %></p>
+          <% } %>
+          <form method="post" action="/setup" class="form">
+            <label>
+              <span><%= t("database_url") %> <button class="help" type="button" data-help-id="help-db">?</button></span>
+              <input type="text" name="database_url" value="<%= values.databaseUrl %>" placeholder="mysql://user:pass@host:3306/db" required />
+              <small class="help-text" id="help-db"><%= t("help_database_url") %></small>
+            </label>
+            <label>
+              <span><%= t("api_key") %> <button class="help" type="button" data-help-id="help-api">?</button></span>
+              <input type="text" name="api_key" value="<%= values.apiKey %>" />
+              <small class="help-text" id="help-api"><%= t("help_api_key") %></small>
+            </label>
+            <label>
+              <span><%= t("allowed_ips") %> <button class="help" type="button" data-help-id="help-ips">?</button></span>
+              <input type="text" name="allowed_ips" value="<%= values.allowedIps %>" placeholder="1.1.1.1,2.2.2.2" />
+              <small class="help-text" id="help-ips"><%= t("help_allowed_ips") %></small>
+            </label>
+            <label>
+              <span><%= t("default_language") %></span>
+              <select name="default_language">
+                <option value="en" <%= values.defaultLanguage === "en" ? "selected" : "" %>>EN</option>
+                <option value="zh" <%= values.defaultLanguage === "zh" ? "selected" : "" %>>中文</option>
+              </select>
+            </label>
+            <label>
+              <span><%= t("base_url") %> <button class="help" type="button" data-help-id="help-base-url">?</button></span>
+              <input type="text" name="base_url" value="<%= values.baseUrl %>" placeholder="https://example.com" />
+              <small class="help-text" id="help-base-url"><%= t("help_base_url") %></small>
+            </label>
+            <label>
+              <span><%= t("firebase_json") %> <button class="help" type="button" data-help-id="help-firebase">?</button></span>
+              <textarea name="service_account_json" rows="8" placeholder="{ ... }" required></textarea>
+              <small class="help-text" id="help-firebase"><%= t("help_firebase_json") %></small>
+            </label>
+            <button type="submit"><%= t("submit") %></button>
+          </form>
+        <% } %>
+      </section>
+
+      <section class="card">
+        <h2><%= t("db_init") %></h2>
+        <p><%= t("db_init_hint") %></p>
+        <button id="init-db"><%= t("db_init_run") %></button>
+        <p id="init-db-result" class="notice"></p>
+      </section>
+    </main>
+
+    <script>
+      const button = document.getElementById("init-db");
+      const result = document.getElementById("init-db-result");
+      const helpButtons = document.querySelectorAll(".help");
+      helpButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-help-id");
+          if (!targetId) return;
+          const el = document.getElementById(targetId);
+          if (!el) return;
+          el.classList.toggle("visible");
+        });
+      });
+      if (button) {
+        button.addEventListener("click", async () => {
+          result.textContent = "";
+          try {
+            const res = await fetch("/setup/init-db", { method: "POST" });
+            const data = await res.json();
+            if (data.ok) {
+              result.textContent = "OK";
+              result.className = "notice success";
+            } else {
+              result.textContent = data.error || "Failed";
+              result.className = "notice error";
+            }
+          } catch (err) {
+            result.textContent = "Failed";
+            result.className = "notice error";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

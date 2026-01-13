@@ -1,0 +1,3 @@
+(base) PS D:\sideproject\barkbyfirebae>   docker compose up --build    
+unable to get image 'mysql:8.4': error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/images/mysql:8.4/json": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+(base) PS D:\sideproject\barkbyfirebae> 

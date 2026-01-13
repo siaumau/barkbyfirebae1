@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="<%= locale %>">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= t("app_title") %></title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><%= t("app_title") %></div>
+      <div class="lang">
+        <span><%= t("language") %>:</span>
+        <a href="/admin?lang=en">EN</a>
+        <a href="/admin?lang=zh">中文</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2><%= t("create_notification") %></h2>
+        <form method="post" action="/admin/notifications" class="form">
+          <label>
+            <span><%= t("title") %></span>
+            <input type="text" name="title" required />
+          </label>
+          <label>
+            <span><%= t("body") %></span>
+            <textarea name="body" rows="4" required></textarea>
+          </label>
+          <label>
+            <span><%= t("image_url") %></span>
+            <input type="url" name="image_url" />
+          </label>
+          <label>
+            <span><%= t("scheduled_at") %></span>
+            <input type="datetime-local" name="scheduled_at" />
+          </label>
+          <button type="submit"><%= t("submit") %></button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2><%= t("notifications") %></h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th><%= t("title") %></th>
+              <th><%= t("status") %></th>
+              <th><%= t("created_at") %></th>
+              <th><%= t("sent_at") %></th>
+              <th><%= t("received") %></th>
+              <th><%= t("opened") %></th>
+              <th><%= t("actions") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% notifications.forEach((n) => { %>
+              <tr>
+                <td><%= n.id %></td>
+                <td><%= n.title %></td>
+                <td><%= n.status %></td>
+                <td><%= n.created_at ? new Date(n.created_at).toLocaleString() : "" %></td>
+                <td><%= n.sent_at ? new Date(n.sent_at).toLocaleString() : "" %></td>
+                <td><%= n.received_count || 0 %></td>
+                <td><%= n.opened_count || 0 %></td>
+                <td>
+                  <form method="post" action="/admin/notifications/<%= n.id %>/send">
+                    <button type="submit"><%= t("send_now") %></button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
