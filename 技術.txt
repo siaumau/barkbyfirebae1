@@ -1,0 +1,14 @@
+🔒 正確存放 service-account.json 的方式
+
+永遠不要進 Git
+
+推薦：
+
+方案 A — 放在伺服器資料夾
+
+/www/secure-data/service-account.json
+
+
+程式內用環境變數指路徑
+
+putenv("GOOGLE_APPLICATION_CREDENTIALS=/www/secure-data/service-account.json");
